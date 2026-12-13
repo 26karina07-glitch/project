@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card mx-auto" style="max-width: 650px;">
+    {% if table_name == 'orders' %}
+    <div class="form-header">Нове замовлення</div>
+    <form method="POST" class="p-4">
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Співробітник *</label>
+            <select name="employee" class="form-select">
+                {% for e in employees %}<option>{{ e.last_name }} {{ e.first_name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Клієнт</label>
+            <select name="customer" class="form-select">
+                <option>Без клієнта</option>
+                {% for c in customers %}<option>{{ c.last_name }} {{ c.first_name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Товар (назва, бренд, залишок, ціна) *</label>
+            <select name="product_id" class="form-select">
+                {% for p in products %}<option value="{{ p.id }}">{{ p.name }} ({{ p.brand }}) | залишок {{ p.stock_quantity }} | {{ p.price }} грн</option>{% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Кількість *</label>
+            <input type="number" name="quantity" class="form-control" value="2" min="1" required>
+        </div>
+        <button type="submit" class="btn btn-teal px-4">Оформити замовлення</button>
+    </form>
+
+    {% elif table_name == 'products' %}
+    <div class="form-header">Додати: Товари</div>
+    <form method="POST" class="p-4">
+        <div class="mb-3"><label class="form-label fw-semibold">Назва товару *</label><input type="text" name="name" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Бренд *</label><input type="text" name="brand" class="form-control" required></div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Категорія *</label>
+            <select name="category" class="form-select">
+                {% for cat in categories %}<option>{{ cat.category_name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="mb-3"><label class="form-label fw-semibold">Ціна, грн *</label><input type="number" step="0.01" name="price" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Залишок на складі, од. *</label><input type="number" name="stock_quantity" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Об'єм, мл</label><input type="number" name="volume_ml" class="form-control"></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Термін придатності *</label><input type="date" name="expiration_date" class="form-control" required></div>
+        <button type="submit" class="btn btn-teal px-4">Зберегти</button>
+    </form>
+
+    {% elif table_name == 'categories' %}
+    <div class="form-header">Додати: Категорії</div>
+    <form method="POST" class="p-4">
+        <div class="mb-3"><label class="form-label fw-semibold">Назва категорії *</label><input type="text" name="category_name" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Опис</label><textarea name="description" class="form-control" rows="3"></textarea></div>
+        <button type="submit" class="btn btn-teal px-4">Зберегти</button>
+    </form>
+
+    {% elif table_name == 'employees' %}
+    <div class="form-header">Додати: Співробітники</div>
+    <form method="POST" class="p-4">
+        <div class="mb-3"><label class="form-label fw-semibold">Ім'я *</label><input type="text" name="first_name" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Прізвище *</label><input type="text" name="last_name" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Посада *</label><input type="text" name="position" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Телефон</label><input type="text" name="phone" class="form-control"></div>
+        <button type="submit" class="btn btn-teal px-4">Зберегти</button>
+    </form>
+
+    {% elif table_name == 'suppliers' %}
+    <div class="form-header">Додати: Постачальники</div>
+    <form method="POST" class="p-4">
+        <div class="mb-3"><label class="form-label fw-semibold">Назва компанії *</label><input type="text" name="company_name" class="form-control" placeholder="Наприклад: Бьюті Опт" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Контактна особа</label><input type="text" name="contact_person" class="form-control" placeholder="Ім'я та прізвище"></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Телефон *</label><input type="text" name="phone" class="form-control" placeholder="+380442001001" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Email</label><input type="email" name="email" class="form-control" placeholder="sales@beautyopt.ua"></div>
+        <button type="submit" class="btn btn-teal px-4">Зберегти</button>
+    </form>
+
+    {% else %}
+    <div class="form-header">Додати: Клієнти</div>
+    <form method="POST" class="p-4">
+        <div class="mb-3"><label class="form-label fw-semibold">Ім'я *</label><input type="text" name="first_name" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Прізвище *</label><input type="text" name="last_name" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Телефон *</label><input type="text" name="phone" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Email</label><input type="email" name="email" class="form-control"></div>
+        <div class="mb-3"><label class="form-label fw-semibold">Дисконтна картка</label><input type="text" name="discount_card" class="form-control"></div>
+        <button type="submit" class="btn btn-teal px-4">Зберегти</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

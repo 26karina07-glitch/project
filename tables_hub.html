@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="fw-bold mb-3">Довідники та таблиці бази даних</h3>
+<div class="row g-3">
+    <div class="col-md-4"><a href="{{ url_for('table_view', table_name='products') }}" class="card p-4 text-decoration-none text-dark fw-bold">Товари (products)</a></div>
+    <div class="col-md-4"><a href="{{ url_for('table_view', table_name='categories') }}" class="card p-4 text-decoration-none text-dark fw-bold">Категорії (categories)</a></div>
+    <div class="col-md-4"><a href="{{ url_for('table_view', table_name='customers') }}" class="card p-4 text-decoration-none text-dark fw-bold">Клієнти (customers)</a></div>
+    <div class="col-md-4"><a href="{{ url_for('table_view', table_name='employees') }}" class="card p-4 text-decoration-none text-dark fw-bold">Співробітники (employees)</a></div>
+    <div class="col-md-4"><a href="{{ url_for('table_view', table_name='suppliers') }}" class="card p-4 text-decoration-none text-dark fw-bold">Постачальники (suppliers)</a></div>
+    <div class="col-md-4"><a href="{{ url_for('table_view', table_name='supplies') }}" class="card p-4 text-decoration-none text-dark fw-bold">Поставки (supplies)</a></div>
+</div>
+{% endblock %}

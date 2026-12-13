@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="fw-bold mb-1">Головна</h3>
+<p class="text-muted mb-4">Ключові показники магазину косметики.</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card p-3"><h3 class="fw-bold text-success">{{ orders_count }}</h3><span class="text-muted small">замовлень оформлено</span></div></div>
+    <div class="col-md-3"><div class="card p-3"><h3 class="fw-bold text-success">{{ total_revenue }} грн</h3><span class="text-muted small">загальна виручка</span></div></div>
+    <div class="col-md-3"><div class="card p-3"><h3 class="fw-bold text-success">{{ products_count }}</h3><span class="text-muted small">товарів в асортименті</span></div></div>
+    <div class="col-md-3"><div class="card p-3"><h3 class="fw-bold text-warning">{{ expiring_count }}</h3><span class="text-muted small">товарів зі строком до 30 днів</span></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5 class="fw-bold mb-3">Швидкий доступ</h5>
+            <div class="d-flex flex-column gap-2">
+                <a href="{{ url_for('table_view', table_name='products') }}" class="text-success text-decoration-none">Товари</a>
+                <a href="{{ url_for('table_view', table_name='categories') }}" class="text-success text-decoration-none">Категорії</a>
+                <a href="{{ url_for('table_view', table_name='customers') }}" class="text-success text-decoration-none">Клієнти</a>
+                <a href="{{ url_for('table_view', table_name='employees') }}" class="text-success text-decoration-none">Співробітники</a>
+                <a href="{{ url_for('tables_hub') }}" class="text-success text-decoration-none">Усі таблиці</a>
+                <a href="{{ url_for('reports') }}" class="text-success text-decoration-none">Звіти</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card p-4 h-100">
+            <h5 class="fw-bold mb-3">Виручка по місяцях</h5>
+            <canvas id="revChart"></canvas>
+        </div>
+    </div>
+</div>
+<script>
+new Chart(document.getElementById('revChart'), {
+    type: 'line',
+    data: {
+        labels: ['2026-09', '2026-10', '2026-11', '2026-12'],
+        datasets: [{ label: 'Виручка, грн', data: [3003.0, 4042.0, 6821.0, 4055.0], borderColor: '#134e4a', backgroundColor: 'rgba(19,78,74,0.15)', fill: true, tension: 0.4 }]
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 mb-4">
+    <h4 class="fw-bold mb-1">Детальна інформація про замовлення</h4>
+    <p class="text-muted mb-3">Зведений звіт по позиціях замовлень магазину косметики.</p>
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>№</th><th>Дата і час</th><th>Співробітник</th><th>Клієнт</th><th>Статус</th><th>Товар</th><th>К-сть</th><th>Ціна, грн</th><th>Сума, грн</th></tr>
+        </thead>
+        <tbody>
+            {% for o in orders %}
+            <tr>
+                <td>{{ o.order_id }}</td><td>{{ o.order_date }}</td><td>{{ o.employee }}</td><td>{{ o.customer }}</td>
+                <td>{{ o.status }}</td><td>{{ o.product }}</td><td>{{ o.quantity }}</td><td>{{ o.unit_price }}</td><td>{{ o.line_total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-7"><div class="card p-4 h-100"><h5 class="fw-bold mb-3">Виручка по місяцях</h5><canvas id="repLine"></canvas></div></div>
+    <div class="col-md-5"><div class="card p-4 h-100"><h5 class="fw-bold mb-3">Продажі за категоріями</h5><canvas id="repDoughnut"></canvas></div></div>
+</div>
+<script>
+new Chart(document.getElementById('repLine'), {
+    type: 'line',
+    data: {
+        labels: ['2026-09', '2026-10', '2026-11', '2026-12'],
+        datasets: [{ label: 'Виручка, грн', data: [3003.0, 4042.0, 6821.0, 4055.0], borderColor: '#134e4a', backgroundColor: 'rgba(19,78,74,0.15)', fill: true, tension: 0.4 }]
+    }
+});
+new Chart(document.getElementById('repDoughnut'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Догляд за обличчям', 'Декоративна косметика', 'Парфумерія', 'Догляд за волоссям', 'Догляд за тілом', 'Догляд за руками та нігтями'],
+        datasets: [{ data: [5588, 4618, 2124, 2029, 1734, 1378], backgroundColor: ['#2563eb', '#d97706', '#dc2626', '#7c3aed', '#eab308', '#374151'] }]
+    },
+    options: { plugins: { legend: { position: 'bottom' } } }
+});
+</script>
+{% endblock %}
